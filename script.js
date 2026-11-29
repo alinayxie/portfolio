@@ -679,14 +679,15 @@ document.querySelectorAll('img').forEach(function(img) {
 
   if (!outer || !track || !thumbs.length) return;
 
-  // Colors: index 0 = hero, 1 = Sports Excitement, 2 = Haddee, 3 = Web Art, 4 = Playground
+  // Colors: entry 0 = hero, then one entry per thumbnail in page order
   var bgColors = [
     '#f9f9f7',  // hero — warm off-white (also used while on Sports Excitement)
     '#f9f9f7',  // thumb 0 (Sports Excitement) — same as hero, no change yet
-    '#e8e4f0',  // thumb 1 (Haddee) — soft lavender
-    '#e4ede8',  // thumb 2 (Recycling Mirage) — sage green
-    '#f0e8e4',  // thumb 2 (Creative coding) — dusty rose
-    '#f1e5ee',  // thumb 3 (Playground) — light pink
+    '#ECE8FC',  // thumb 1 (FlowCap) — brand-soft purple
+    '#e6ebf3',  // thumb 2 (Haddee) — pale blue
+    '#e4ede8',  // thumb 3 (Recycling Mirage) — sage green
+    '#f0e8e4',  // thumb 4 (Creative Coding) — dusty rose
+    '#f1e5ee',  // thumb 5 (Playground) — light pink
   ];
 
   function setBgColor(dotIdx) {
@@ -939,7 +940,7 @@ document.querySelectorAll('img').forEach(function(img) {
 }());
 // ── PROJECT PAGE (proj-*): hscroll drag, arrows, scroll reveal ──
 (function () {
-  if (!document.querySelector('.proj-hscroll')) return;
+  if (!document.querySelector('.proj-hscroll, .proj-colors')) return;
 
   // Drag-to-scroll
   document.querySelectorAll('.proj-hscroll').forEach(function(el) {

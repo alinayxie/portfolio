@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowCap | Alina Xie</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+</head>
+<body class="proj-body flowcap-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-home">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Alina Xie Logo">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">Work <span class="arrow">▾</span></a>
+        <ul class="dropdown-menu">
+          <li><a href="sportsExcitement.html">SportsExcitement</a></li>
+          <li><a href="flowcap.html">FlowCap</a></li>
+          <li><a href="haddee.html">Haddee Education</a></li>
+          <li><a href="recyclingMirage.html">The Recycling Mirage</a></li>
+        </ul>
+      </li>
+      <li><a href="web-art.html">Creative Coding</a></li>
+      <li><a href="playground.html">Playground</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PROJECT HERO -->
+  <a href="index.html#homeScrollStrip" class="proj-back-link"><  BACK TO PROJECTS</a>
+  <nav class="proj-index">
+    <a href="#problem">Problem</a>
+    <a href="#goal">Goal</a>
+    <a href="#ux-research">UX Research</a>
+    <a href="#lofi-prototype">Lo-Fi Prototype</a>
+    <a href="#design-system">Design System</a>
+    <a href="#iterations">Iterations</a>
+    <a href="#final-prototype">Final Prototype</a>
+    <a href="#reflection">Reflection</a>
+  </nav>
+  <section class="proj-hero">
+    <div class="proj-hero-meta">
+      <span class="proj-tag">UX Design</span>
+      <span class="proj-tag">HCI Research</span>
+    </div>
+    <div class="proj-hero-intro">
+      <div class="proj-hero-text">
+        <h1 class="proj-hero-title">FlowCap</h1>
+        <div class="proj-hero-sub">
+          <p>An AI plug-in for video editing softwares that keeps track of each work session, so animation students can
+            pick up where they left off, find the right file version, and learn faster tools at the moment they need them.</p>
+        </div>
+      </div>
+      <img src="images/work/flowcap/intro.gif" class="proj-hero-image" alt="FlowCap intro">
+    </div>
+    <div class="proj-hero-divider"></div>
+    <div class="proj-hero-details">
+      <div class="proj-detail">
+        <span class="proj-detail-label">Role</span>
+        <span class="proj-detail-value">UX Design, UX Research</span>
+      </div>
+      <div class="proj-detail">
+        <span class="proj-detail-label">Team</span>
+        <span class="proj-detail-value">4 Designers</span>
+      </div>
+      <div class="proj-detail">
+        <span class="proj-detail-label">Timeline</span>
+        <span class="proj-detail-value">Sept - Nov 2026</span>
+      </div>
+      <div class="proj-detail">
+        <span class="proj-detail-label">Tools</span>
+        <span class="proj-detail-value">Figma, Paper Prototyping, Miro</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Problem -->
+  <section class="proj-section proj-overview-section" id="problem">
+    <div class="proj-section-inner">
+      <p class="proj-label">Problem</p>
+      <div class="proj-overview-grid">
+        <div>
+          <h2 class="proj-section-heading">Animation work happens in pieces</h2>
+        </div>
+        <div>
+          <p class="proj-body-text">Student animators rarely finish a project in one sitting. They often animate shots in Procreate on an iPad, assemble them in
+            a video editor on a laptop, and come back to the project days later between classes. Every return starts with the same
+            two questions: where did the last session stop, and which file is the latest one?</p>
+          <p class="proj-body-text mt-16">Under deadline pressure, files often go unamed and video editors can have an overwhelming amount of features. So, 
+            students often use a small fraction of the features and learn the rest by searching for problems as they happen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Goal -->
+  <section class="proj-section" id="goal">
+    <div class="proj-section-inner">
+      <p class="proj-label">Goal</p>
+      <h2 class="proj-section-heading">Rebuild context without taking control</h2>
+      <p class="proj-body-text mt-24"><strong>How might a tool</strong> help animation students get back into their work quickly,
+        using a record built from what they already do, while keeping every creative decision in their hands?</p>
+      <div class="proj-card-grid proj-card-grid-4">
+        <div class="proj-card">
+          <p class="proj-card-title">Goal #1</p>
+          <p class="proj-body-text">Find where you left off and the files you worked on, across sessions and devices.</p>
+        </div>
+        <div class="proj-card">
+          <p class="proj-card-title">Goal #2</p>
+          <p class="proj-body-text">Retain creative control. FlowCap suggests; the student decides.</p>
+        </div>
+        <div class="proj-card">
+          <p class="proj-card-title">Goal #3</p>
+          <p class="proj-body-text">Find tools without knowing their names.</p>
+        </div>
+        <div class="proj-card">
+          <p class="proj-card-title">Goal #4</p>
+          <p class="proj-body-text">Learn new features at the moment they're needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: UX Research -->
+  <section class="proj-section" id="ux-research">
+    <div class="proj-section-inner">
+      <p class="proj-label">UX Research</p>
+      <div class="proj-overview-grid proj-stack">
+        <div>
+          <h2 class="proj-section-heading">Design requirements</h2>
+        </div>
+        <div>
+          <p class="proj-body-text">Research combined structured interviews and contextual inquiry with college animators who had
+            taken at least one animation course. Each session included a grand tour of a current project and a think-aloud while
+            the participant edited, revealing where their stated process and their actual process differed.</p>
+          <p class="proj-body-text mt-16">Coding the notes produced six design requirements:</p>
+          <div class="proj-card-grid">
+            <div class="proj-card">
+              <p class="proj-card-title">Requirement #1</p>
+              <p class="proj-body-text">Find the software features and tools they need.</p>
+            </div>
+            <div class="proj-card">
+              <p class="proj-card-title">Requirement #2</p>
+              <p class="proj-body-text">Retain creative control.</p>
+            </div>
+            <div class="proj-card">
+              <p class="proj-card-title">Requirement #3</p>
+              <p class="proj-body-text">Access files easily from multiple devices.</p>
+            </div>
+            <div class="proj-card">
+              <p class="proj-card-title">Requirement #4</p>
+              <p class="proj-body-text">Maximize resolution and number of layers.</p>
+            </div>
+            <div class="proj-card">
+              <p class="proj-card-title">Requirement #5</p>
+              <p class="proj-body-text">Work without lagging and crashing.</p>
+            </div>
+            <div class="proj-card">
+              <p class="proj-card-title">Requirement #6</p>
+              <p class="proj-body-text">Learn new or unknown features.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-overview-grid proj-stack proj-subsection">
+        <div>
+          <h2 class="proj-section-heading">Affinity diagram</h2>
+        </div>
+        <div>
+          <p class="proj-body-text">Each observation and quote from the interviews went on its own note. The notes were sorted into
+            clusters by theme. The common clusters, like losing track of file versions, learning tools
+            by searching, and wanting to keep the creative choices for themselves, became the six requirements above.</p>
+        </div>
+      </div>
+      <!-- Replace with your affinity diagram images; copy or delete a wrap to match how many you have -->
+      <div class="font-image-wrap">
+        <img src="images/work/flowcap/affinityDiagram.png" class="font-image proj-img-natural" alt="Affinity diagram">
+      </div>
+
+      <div class="proj-overview-grid proj-stack">
+        <div class="proj-subsection">
+          <h2 class="proj-section-heading">From sketches to concepts</h2>
+          <p class="proj-body-text mt-32">Individual sketches against the requirements led to FlowCap, an AI tool that logs actions,
+            summarizes sessions, and suggests tools.</p>
+        </div>
+        <div>
+          <!-- Replace with your storyboard or concept sketch image -->
+          <img src="images/work/flowcap/storyboard.jpg" class="wayfinding-image proj-img-natural" alt="FlowCap storyboard">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Lo-Fi Prototype -->
+  <section class="proj-section" id="lofi-prototype">
+    <div class="proj-section-inner">
+      <p class="proj-label">Lo-Fi Prototype</p>
+      <div class="proj-overview-grid proj-stack">
+        <div>
+          <h2 class="proj-section-heading">Paper prototype and think-aloud testing</h2>
+        </div>
+        <div>
+          <p class="proj-body-text">The paper kit recreated the editor with movable FlowCap pieces: a welcome-back summary, session history
+            with search, a time-left estimate, a tool tip, and a settings panel to pause or delete the record. A teammate played the
+            computer, placing each "AI" output by hand as testers worked.</p>
+        </div>
+        <div class="proj-img-row">
+          <img src="images/work/flowcap/paperPrototype1.jpg" alt="FlowCap paper prototype 1">
+          <img src="images/work/flowcap/paperPrototype2.jpg" alt="FlowCap paper prototype 2">
+        </div>
+        <div>
+          <p class="proj-body-text mt-32">Testers completed three tasks:</p>
+          <div class="proj-card-grid">
+            <div class="proj-card">
+              <p class="proj-card-title">Task #1</p>
+              <p class="proj-body-text">Pick up where you left off.</p>
+            </div>
+            <div class="proj-card">
+              <p class="proj-card-title">Task #2</p>
+              <p class="proj-body-text">Add Tuesday's water animation to the film.</p>
+            </div>
+            <div class="proj-card">
+              <p class="proj-card-title">Task #3</p>
+              <p class="proj-body-text">Plan the rest of the week.</p>
+            </div>
+          </div>
+        </div>
+        <div class="proj-subsection">
+          <h2 class="proj-section-heading">Paper prototype findings</h2>
+          <p class="proj-body-text mt-32">The FlowCap tester completed all three tasks. They acted on the summary right away
+            and moved smoothly from the Ripple Delete tip to adding it to the shortcut dial, so the proactive help read as useful rather
+            than intrusive. One problem stood out. The overlapping panels felt like they were "doing too much."</p>
+        </div>
+        <div class="proj-subsection">
+          <h2 class="proj-section-heading">Low-fidelity designs</h2>
+          <p class="proj-body-text mt-32">The paper prototype was then redrawn in Figma as grayscale wireframes.
+            Leaving out color and styling kept the focus on layout, content, and the click path through each task before moving to
+            high fidelity.</p>
+        </div>
+      </div>
+      <div class="font-image-wrap">
+        <img src="images/work/flowcap/lofiDesigns.png" class="font-image proj-img-natural" alt="lo-fi designs">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Design System -->
+  <section class="proj-section" id="design-system">
+    <div class="proj-section-inner">
+      <p class="proj-label">Design System</p>
+      <div class="proj-overview-grid proj-stack">
+        <div>
+          <h2 class="proj-section-heading">One color for the AI</h2>
+          <div class="proj-colors mt-48">
+            <div class="proj-color-swatch swatch-brand"></div>
+            <div class="proj-color-swatch swatch-brand-soft"></div>
+            <div class="proj-color-swatch swatch-text"></div>
+            <div class="proj-color-swatch swatch-canvas"></div>
+            <div class="proj-color-swatch swatch-surface swatch-outline"></div>
+          </div>
+        </div>
+        <div>
+          <p class="proj-body-text"><strong>Purple</strong> is reserved for FlowCap and its AI. Anything the
+            plug-in generated is marked in purple so users always know what came from the AI.</p>
+          <p class="proj-body-text mt-16"><strong>Neutrals</strong> make up the editor itself,
+            so FlowCap sits inside the user's workspace without competing with their footage.</p>
+        </div>
+        <div class="proj-subsection">
+          <h2 class="proj-section-heading">Design principles</h2>
+        </div>
+        <div>
+          <ul class="proj-body-text proj-list">
+            <li><strong>Suggest, never decide.</strong> Every AI output can be checked, dismissed, or undone.</li>
+            <li><strong>Show the evidence.</strong> Summaries link to the actions and save dates behind them.</li>
+            <li><strong>Be honest about uncertainty.</strong> Estimates are ranges, labeled as rough guesses.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="proj-label mt-40">Components</p>
+      <div class="proj-img-row proj-img-row-center proj-img-row-lg">
+        <img src="images/work/flowcap/components1.png" alt="FlowCap components 1">
+        <img src="images/work/flowcap/components2.png" alt="FlowCap components 2">
+      </div>
+      <div class="font-image-wrap mt-16">
+        <img src="images/work/flowcap/components3.png" class="font-image proj-img-natural" alt="FlowCap components 3">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Iterations -->
+  <section class="proj-section" id="iterations">
+    <div class="proj-section-inner">
+      <p class="proj-label">Iterations</p>
+      <div class="proj-overview-grid proj-stack">
+        <div>
+          <h2 class="proj-section-heading">From stacked panels to one panel</h2>
+          <p class="proj-body-text mt-32">In the paper prototype, each feature opened its own panel on top of the last.
+            They were merged into one FlowCap panel with three tabs, <strong>Last session</strong>, <strong>History</strong>, and
+            <strong>Tips</strong>, so content replaces itself in place instead of piling up.</p>
+        </div>
+        <div class="font-image-wrap">
+            <img src="images/work/flowcap/iteration1.png" class="font-image proj-img-natural" alt="stacked panels">
+        </div>
+        <div class="proj-subsection">
+          <h2 class="proj-section-heading">Making AI mistakes visible</h2>
+          <p class="proj-body-text mt-32">Because the tester missed the wrong file, every file now shows its save date
+            next to the AI's suggestion, and each day's summary links to its full action list. Tips are labeled "based on your last 2
+            sessions" so users know where a suggestion comes from.</p>
+        </div>
+        <div class="font-image-wrap">
+            <img src="images/work/flowcap/iteration2.png" class="font-image proj-img-natural" alt="File rows with save dates">
+        </div>
+        <div class="proj-subsection">
+          <h2 class="proj-section-heading">Quiet suggestions</h2>
+          <p class="proj-body-text mt-32">The pop-up tip interrupted the tester mid-task. It became a small purple dot on
+            the Tips tab, with sub-tabs for shortcuts, new tools, and short tutorials. Dismissing a tip leaves an undo, and users
+            can choose "Don't suggest again."</p>
+        </div>
+        <div class="font-image-wrap">
+            <img src="images/work/flowcap/iteration3.png" class="font-image proj-img-natural" alt="Tips tab with new-suggestion dot">
+        </div>
+        <div class="proj-subsection">
+          <h2 class="proj-section-heading">Visible privacy settings</h2>
+          <p class="proj-body-text mt-32">Testers asked what FlowCap stores and where. Settings now state it
+            directly. The recording can be paused from the top bar, and the history can be deleted at any time.</p>
+        </div>
+        <div class="font-image-wrap">
+            <img src="images/work/flowcap/iteration4.png" class="font-image proj-img-natural" alt="FlowCap privacy settings">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Final Prototype -->
+  <section class="proj-section" id="final-prototype">
+    <div class="proj-section-inner">
+      <p class="proj-label">Final Prototype</p>
+      <h2 class="proj-section-heading">Everything in one spot</h2>
+      <div class="proj-overview-grid proj-stack mt-16">
+        <div class="proj-figure-grid">
+          <figure class="proj-figure">
+            <img src="images/work/flowcap/task1.gif" alt="Task 1: picking up where you left off">
+            <figcaption class="proj-caption"><strong>Task 1:</strong> Picking up where the last session stopped, straight from the welcome-back summary.</figcaption>
+          </figure>
+          <figure class="proj-figure">
+            <img src="images/work/flowcap/task2.gif" alt="Task 2: adding Tuesday's water animation">
+            <figcaption class="proj-caption"><strong>Task 2:</strong> Finding Tuesday's water animation in the session history and adding it to Shot 3.</figcaption>
+          </figure>
+          <figure class="proj-figure">
+            <img src="images/work/flowcap/task3.gif" alt="Task 3: planning the rest of the week">
+            <figcaption class="proj-caption"><strong>Task 3:</strong> Checking the work left before Friday and finding a faster editing tool.</figcaption>
+          </figure>
+          <figure class="proj-figure">
+            <img src="images/work/flowcap/task3-4.gif" alt="Opening time left, the shortcut dial, and settings">
+            <figcaption class="proj-caption"><strong>More features:</strong> Opening the time-left view, the shortcut dial, and FlowCap settings.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Reflection -->
+  <section class="proj-section" id="reflection">
+    <div class="proj-section-inner">
+      <p class="proj-label">Reflection</p>
+      <h2 class="proj-section-heading">Key takeaways</h2>
+      <div class="proj-card-grid">
+        <div class="proj-card">
+          <p class="proj-card-title">Easy to act on means easy to trust blindly</p>
+          <p class="proj-body-text">The most useful moment in testing was a failure: a tester who did everything right still never noticed the
+            AI was wrong. The real design work was showing the evidence and uncertainty behind each suggestion.</p>
+        </div>
+        <div class="proj-card">
+          <p class="proj-card-title">A design system pays off mid-project</p>
+          <p class="proj-body-text">Once the components existed, changing the panel structure after testing meant editing a few
+            components instead of rebuilding every screen.</p>
+        </div>
+        <div class="proj-card">
+          <p class="proj-card-title">Helpful AI should not interrupt</p>
+          <p class="proj-body-text">Testers found FlowCap's tips useful, but a pop-up in the middle of a task still broke their focus.
+            Moving suggestions into a Tips tab with a small purple dot let the AI help on the user's terms, when they're ready to look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="footer-rule">
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="index.html" class="footer-logo">
+        <img src="images/logo.png" alt="Alina Xie Logo">
+      </a>
+      <div class="footer-name-group">
+        <span class="footer-name">Alina Xie</span>
+        <span class="footer-year">&copy; 2026</span>
+        <span class="footer-year">Built with HTML, CSS, JS</span>
+      </div>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:alinayutongxie@gmail.com" class="footer-icon" aria-label="Email">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/alinayxie" target="_blank" class="footer-icon" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

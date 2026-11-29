@@ -2437,7 +2437,7 @@ html.hero-scroll-locked body {
 .proj-hero {
   max-width: 1500px;
   margin: 0 auto;
-  padding: 80px clamp(32px, calc(10vw - 70px), 90px) 0;
+  padding: 80px clamp(24px, calc(7.5vw - 52.5px), 68px) 0;
   position: relative;
 }
 
@@ -2534,7 +2534,7 @@ html.hero-scroll-locked body {
 .proj-section-inner {
   max-width: 1500px;
   margin: 0 auto;
-  padding: 0 clamp(32px, calc(10vw - 70px), 90px);
+  padding: 0 clamp(24px, calc(7.5vw - 52.5px), 68px);
   position: relative;
 }
 
@@ -2568,10 +2568,19 @@ html.hero-scroll-locked body {
   letter-spacing: -0.02em;
   line-height: 1.1;
   color: #0a0a0a;
+  margin-top: 56px;
+}
+
+/* The first heading right under a section label keeps no extra margin,
+   so the label-to-heading gap stays at the label's own 48px. */
+.proj-label + .proj-section-heading,
+.proj-label + .proj-overview-grid > .proj-section-heading:first-child,
+.proj-label + .proj-overview-grid > :first-child > .proj-section-heading:first-child {
+  margin-top: 0;
 }
 
 .proj-body-text {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.75;
   color: #555;
 }
@@ -2733,7 +2742,7 @@ html.hero-scroll-locked body {
 }
 .proj-colors {
   display: flex;
-  gap: 20px;
+  gap: 32px;
   flex-wrap: wrap;
   align-items: flex-start;
 }
@@ -2986,6 +2995,7 @@ html.hero-scroll-locked body {
 .proj-colors.proj-visible .proj-color-swatch:nth-child(2) { transition-delay: 0.12s; opacity: 1; transform: none; }
 .proj-colors.proj-visible .proj-color-swatch:nth-child(3) { transition-delay: 0.19s; opacity: 1; transform: none; }
 .proj-colors.proj-visible .proj-color-swatch:nth-child(4) { transition-delay: 0.26s; opacity: 1; transform: none; }
+.proj-colors.proj-visible .proj-color-swatch:nth-child(5) { transition-delay: 0.33s; opacity: 1; transform: none; }
 
 /* Hscroll items fade in staggered */
 .proj-hscroll-item {
@@ -3067,7 +3077,7 @@ body.haddee-body .haddee-mail .proj-hscroll-item {
 .font-image-wrap {
   display: flex;
   justify-content: center;
-  margin-top: 24px;
+  margin-top: 32px;
 }
 
 .font-image {
@@ -3157,9 +3167,9 @@ body.haddee-body .haddee-mail .proj-hscroll-item {
 
   .proj-hero,
   .proj-section-inner {
-    max-width: 1040px;
-    width: calc(100vw - 278px);
-    margin-left: 254px;
+    max-width: none;
+    width: calc(100vw - 319px);
+    margin-left: 230px;
     margin-right: auto;
   }
 }
@@ -4538,4 +4548,336 @@ body.game-mode-active { overflow: hidden; }
     height: 234px;
     margin: 0 72px;
   }
+}
+/* ── PROJECT CARDS (goal / requirement boxes) ──
+   Colors come from --card-bg and --card-accent, set per page on <body>,
+   so each project can use its own brand colors. */
+.proj-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.proj-card-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.proj-card {
+  background: var(--card-bg, #f0f0f0);
+  border-radius: 10px;
+  padding: 28px 28px 32px;
+}
+
+.proj-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--card-accent, #0a0a0a);
+  margin-bottom: 12px;
+}
+
+.proj-card .proj-body-text {
+  color: #15171A;
+}
+
+@media (max-width: 860px) {
+  .proj-card-grid,
+  .proj-card-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .proj-card-grid,
+  .proj-card-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* One full-width card per row (e.g. reflection takeaways).
+   Placed after the media queries so it stays one column at every width. */
+.proj-card-grid-1 {
+  grid-template-columns: 1fr;
+  gap: var(--text-gap, 32px);
+}
+/* ══════════════════════════════════════════════
+   REUSABLE PROJECT-PAGE CLASSES
+   Replace one-off inline styles. Any project page
+   can use these; colors come from the page's theme
+   variables (see the FLOWCAP THEME block below).
+   ══════════════════════════════════════════════ */
+
+/* ── Layout ── */
+
+/* Single-column version of .proj-overview-grid: title on top, content
+   below. Two classes beat the media queries that switch the grid back
+   to two columns at 860px. */
+.proj-overview-grid.proj-stack {
+  grid-template-columns: 1fr;
+  gap: var(--text-gap);
+}
+
+/* Extra space above a subsection (a heading + its content) */
+.proj-subsection {
+  margin-top: 56px;
+}
+
+/* Color swatches inside a stacked section: the stack's gap is already
+   --text-gap, the same as label-to-heading, so no extra margin. */
+.proj-stack .proj-colors {
+  margin-bottom: 0;
+}
+
+/* Bulleted or numbered list in project body text */
+.proj-list {
+  padding-left: 18px;
+}
+
+/* ── Images ── */
+
+/* Show an image whole at its own shape — no square or 17:11 crop.
+   Pair with .font-image or .wayfinding-image to undo their ratio. */
+.proj-img-natural {
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* Medium image width cap, for images inside a stacked section */
+.proj-img-md {
+  max-width: 560px;
+}
+
+/* Force a 16:10 frame (screen captures at 1440 × 900) */
+.proj-ratio-16x10 {
+  aspect-ratio: 16 / 10;
+}
+
+/* Images side by side at one shared height, each keeping its own
+   shape. Change --img-row-height on the row to resize.
+   The row never wraps on desktop: when it runs out of width, every
+   image shrinks by the same percentage (flex-shrink is weighted by each
+   image's width), so they stay side by side at a matching height.
+   Below 600px they stack into one column. */
+.proj-img-row {
+  --img-row-height: 375px;
+  --img-row-gap: 60px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: var(--img-row-gap);
+  min-width: 0;                 /* inside a grid, let the row be narrower than its images */
+}
+
+.proj-img-row img {
+  flex: 0 1 auto;               /* start at full size, shrink together */
+  min-width: 0;                 /* allow shrinking below natural width */
+  width: auto;
+  height: auto;                 /* height follows width, so no empty space */
+  max-height: var(--img-row-height);
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Tablet: tighten the gap so the images keep more of their size */
+@media (max-width: 860px) {
+  .proj-img-row {
+    --img-row-gap: 24px;
+  }
+}
+
+/* Phones: one image per line, full width */
+@media (max-width: 600px) {
+  .proj-img-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .proj-img-row img {
+    max-width: 100%;
+  }
+}
+
+/* Images with captions, two per row. Each image fills its column, so
+   same-size images (like screen recordings) line up at the same
+   height, and each caption wraps to its image's width.
+   One column on phones. */
+.proj-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 80px 64px;
+}
+
+.proj-figure {
+  margin: 0;
+}
+
+.proj-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+.proj-caption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #777;
+}
+
+.proj-caption strong {
+  color: #222;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .proj-figure-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Taller version of .proj-img-row */
+.proj-img-row-lg {
+  --img-row-height: 420px;
+}
+
+/* Center the images in a .proj-img-row instead of lining them up left */
+.proj-img-row-center {
+  justify-content: center;
+}
+
+/* Wide 16:10 item for screen captures in a .proj-hscroll strip. Two
+   classes keep it at 448px at every breakpoint. */
+.proj-hscroll-item.proj-hscroll-wide {
+  width: 448px;
+  aspect-ratio: 16 / 10;
+}
+
+/* ── Color swatches ──
+   Each pulls its color from the page theme, so the same markup works
+   on any project that defines these variables. */
+.swatch-brand      { background: var(--color-brand); }
+.swatch-brand-soft { background: var(--color-brand-soft); }
+.swatch-text       { background: var(--color-text); }
+.swatch-canvas     { background: var(--color-canvas); }
+.swatch-surface    { background: var(--color-surface); }
+
+/* Thin border so a white or very light swatch stays visible */
+.swatch-outline {
+  border: 1px solid #e0e0e0;
+}
+
+/* ── Spacing utilities (margin-top) ── */
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mt-40 { margin-top: 40px; }
+.mt-48 { margin-top: 48px; }
+
+/* ── FLOWCAP THEME ──
+   A new project gets its own block like this one: set the five
+   colors, and the cards and swatches pick them up. */
+.flowcap-body {
+  --color-brand: #5B45C4;
+  --color-brand-soft: #ECE8FC;
+  --color-text: #15171A;
+  --color-canvas: #BFC2C7;
+  --color-surface: #FFFFFF;
+  --card-bg: var(--color-brand-soft);
+  --card-accent: var(--color-brand);
+}
+/* ── TEXT SPACING ──
+   One value for label → heading → body text on project pages.
+     label   → heading : .proj-label margin-bottom
+     heading → text    : .proj-stack gap (heading and text in separate
+                         grid cells), or the margin on a paragraph that
+                         follows a heading directly
+   Placed last so it also overrides the 48px / 24px label margins and
+   any .mt-* class on the paragraph. */
+:root {
+  --text-gap: 32px;
+}
+
+.proj-label {
+  margin-bottom: var(--text-gap);
+}
+
+.proj-section-heading + .proj-body-text,
+.proj-section-heading + .proj-colors,
+.proj-section-heading + .proj-overview-grid {
+  margin-top: var(--text-gap);
+}
+
+/* Two-column sections (like Problem) stack into one column at 600px and
+   below; use the same gap between the heading and its text there. */
+@media (max-width: 600px) {
+  .proj-overview-grid {
+    gap: var(--text-gap);
+  }
+}
+
+/* ── HERO INTRO IMAGE ──
+   Title + subtitle on the left, intro image on the right.
+   Wrap .proj-hero-title and .proj-hero-sub in .proj-hero-text, then put
+   .proj-hero-image next to it inside .proj-hero-intro. */
+.proj-hero-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);  /* always an even split, even with a long title */
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 48px;          /* same 48px the subtitle used to leave above the divider */
+}
+
+.proj-hero-intro .proj-hero-sub {
+  max-width: none;
+  margin-bottom: 0;             /* spacing to the divider now comes from .proj-hero-intro */
+}
+
+.proj-hero-intro .proj-hero-title {
+  white-space: normal;          /* long titles wrap instead of running into the image */
+}
+
+.proj-hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: spexFadeUp 0.6s ease forwards;
+  animation-delay: 0.4s;        /* fades in with the subtitle */
+}
+
+/* For one-word titles too long to wrap (e.g. "SportsExcitement").
+   The title is ~8.55x its font size wide, and each column is ~(0.4255vw - 140px)
+   wide between 1024px and 1440px, so font-size = column / 8.55 ≈ 4.9vw - 16px.
+   That keeps the title inside its half and stops at 64px on wide screens. */
+.proj-hero-intro .proj-hero-title-long {
+  font-size: clamp(32px, calc(4.9vw - 16px), 64px);
+}
+
+/* Below 860px the image moves under the text */
+@media (max-width: 860px) {
+  .proj-hero-intro {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* One column again, so long titles go back to the normal title size */
+  .proj-hero-intro .proj-hero-title-long {
+    font-size: clamp(32px, 5vw, 64px);
+  }
+}
+
+/* Extra space above the footer on project pages.
+   The last section already leaves 80px; +40px makes it 120px (1.5x). */
+.proj-section + .footer-rule {
+  margin-top: 40px;
 }
