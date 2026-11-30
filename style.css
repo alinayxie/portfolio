@@ -3221,11 +3221,10 @@ body.webart-body .footer-rule {
 /* ── Hero ── */
 .webart-hero {
   position: relative;
-  min-height: 50vh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;   /* text sits at the bottom of the hero, so the extra height goes above it */
   overflow: hidden;
-  padding: 120px max(24px, calc((100% - 1100px) / 2)) 60px;
+  padding: 120px max(24px, calc((100% - 1100px) / 2)) 28px;   /* 28 + section's 20 top = 48px gap */
 }
 
 .webart-hero-grid {
@@ -3311,8 +3310,8 @@ body.webart-body .footer-rule {
   justify-content: center;
   gap: 12px;
   flex: 1;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
   letter-spacing: 0.02em;
   color: #9ba3b0;
   background: #e3e6ea;
@@ -3341,19 +3340,24 @@ body.webart-body .footer-rule {
   z-index: 1;
 }
 
-.webart-tab:nth-child(1) {
+.webart-tab:nth-child(1) {   /* What the Forest Became */
+  --accent-a: #557d3b;
+  --accent-b: #557d3b;
+}
+
+.webart-tab:nth-child(2) {   /* Whose Trash Is It? */
+  --accent-a: #85b6a6;
+  --accent-b: #85b6a6;
+}
+
+.webart-tab:nth-child(3) {   /* Inbox as Memory */
   --accent-a: #1e1e1e;
   --accent-b: #1e1e1e;
 }
 
-.webart-tab:nth-child(2) {
-  --accent-a: #04212d;
-  --accent-b: #04212d;
-}
-
-.webart-tab:nth-child(3) {
-  --accent-a: #85b6a6;
-  --accent-b: #85b6a6;
+.webart-tab:nth-child(4) {   /* The Accumulation */
+  --accent-a: #07384d;
+  --accent-b: #07384d;
 }
 
 .webart-tab.active .webart-tab-num {
@@ -3405,19 +3409,24 @@ body.webart-body .footer-rule {
   justify-content: center;
 }
 
-.webart-panel:nth-child(1) {
+.webart-panel:nth-child(1) {   /* What the Forest Became */
+  --accent-a: #557d3b;
+  --accent-b: #557d3b;
+}
+
+.webart-panel:nth-child(2) {   /* Whose Trash Is It? */
+  --accent-a: #85b6a6;
+  --accent-b: #85b6a6;
+}
+
+.webart-panel:nth-child(3) {   /* Inbox as Memory */
   --accent-a: #1e1e1e;
   --accent-b: #1e1e1e;
 }
 
-.webart-panel:nth-child(2) {
-  --accent-a: #04212d;
-  --accent-b: #04212d;
-}
-
-.webart-panel:nth-child(3) {
-  --accent-a: #85b6a6;
-  --accent-b: #85b6a6;
+.webart-panel:nth-child(4) {   /* The Accumulation */
+  --accent-a: #07384d;
+  --accent-b: #07384d;
 }
 
 .webart-panel-info h2 {
